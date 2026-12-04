@@ -1,0 +1,4 @@
+adpl list diagram
+a = ucup
+b = dylan 
+c = guntur

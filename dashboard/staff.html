@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operational Dashboard (Petugas/Pemilik) — Rencang RentCAR</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <!-- Matches Figma Section 11 (Petugas/Pemilik Operational Dashboard) -->
+  <div class="staff-layout">
+    <aside class="staff-sidebar">
+      <div>
+        <a href="../index.html" class="brand-lockup dark" style="margin-bottom:6px;">
+          <img src="../assets/logo.svg" alt="Rencang RentCAR" width="36" height="36" />
+          <span>Rencang RentCAR</span>
+        </a>
+        <div style="font-size:11.5px; font-weight:600; color:#86EFAC;">Portal Operasional &bull; Petugas/Pemilik</div>
+
+        <nav class="sidebar-menu" aria-label="Menu Petugas/Pemilik">
+          <button type="button" class="sidebar-btn active" data-staff-tab="bookings">
+            <span>Booking &amp; Verifikasi</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-staff-tab="payments">
+            <span>Verifikasi Pembayaran</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-staff-tab="handover">
+            <span>Penyerahan &amp; Pengembalian</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-staff-tab="reports">
+            <span>Laporan Transaksi</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-user-box">
+        <div style="font-weight:600; font-size:13px;" id="staff-user-name">Petugas/Pemilik</div>
+        <div style="font-size:11px; color:#94A3B8; margin-bottom:10px;">Role: Petugas/Pemilik</div>
+        <button type="button" class="btn btn-danger-soft btn-sm btn-block" id="btn-staff-logout">Keluar (Logout) &rarr;</button>
+      </div>
+    </aside>
+
+    <main style="display:flex; flex-direction:column; gap:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h1 style="font-size:24px;" id="staff-page-title">Operational Dashboard — Pengelolaan &amp; Verifikasi Pemesanan</h1>
+          <p style="color:var(--color-text-secondary); font-size:13.5px;">
+            Kelola verifikasi pemesanan, bukti pembayaran, penyerahan (handover), pengembalian kendaraan, dan laporan transaksi.
+          </p>
+        </div>
+        <span class="badge badge-tersedia" id="staff-role-pill">Role Aktif: PETUGAS/PEMILIK</span>
+      </div>
+
+      <div id="staff-rbac-alert" style="display:none;"></div>
+
+      <!-- 5 Operational Overview KPIs (Matches Prompt Section 9) -->
+      <section class="kpi-grid-5" id="staff-kpi-grid"></section>
+
+      <!-- TAB 1: BOOKING MANAGEMENT & VERIFICATION -->
+      <section id="stab-bookings" class="surface-card">
+        <h2 style="font-size:18px; margin-bottom:14px;">Daftar Pemesanan &amp; Verifikasi Booking (Class: Pemesanan)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Booking</th>
+                <th>Pelanggan</th>
+                <th>Kendaraan</th>
+                <th>Layanan</th>
+                <th>Periode</th>
+                <th>Total Biaya</th>
+                <th>Status Booking</th>
+                <th>Aksi Verifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="staff-bookings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PAYMENT VERIFICATION -->
+      <section id="stab-payments" class="surface-card" style="display:none;">
+        <h2 style="font-size:18px; margin-bottom:14px;">Pemeriksaan &amp; Verifikasi Bukti Pembayaran (Class: Pembayaran)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Bayar</th>
+                <th>ID Booking</th>
+                <th>Pelanggan</th>
+                <th>Tanggal Bayar</th>
+                <th>Jumlah</th>
+                <th>Bukti Transfer</th>
+                <th>Status Pembayaran</th>
+                <th>Aksi Verifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="staff-payments-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: VEHICLE HANDOVER & VEHICLE RETURN -->
+      <section id="stab-handover" style="display:none; flex-direction:column; gap:20px;">
+        <div class="detail-layout">
+          <!-- Handover Form -->
+          <div class="surface-card">
+            <span class="badge badge-mpv" style="margin-bottom:8px;">TAHAP 1 &bull; VEHICLE HANDOVER</span>
+            <h2 style="font-size:18px; margin-bottom:12px;">Pencatatan Penyerahan Kendaraan</h2>
+            <form id="handover-form" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="ho-booking">Pilih Pemesanan Terkonfirmasi *</label>
+                <select id="ho-booking" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ho-date">Tanggal Penyerahan Kendaraan *</label>
+                <input type="date" id="ho-date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ho-condition">Kondisi Kendaraan Saat Diserahkan *</label>
+                <input type="text" id="ho-condition" class="form-control" value="Bodi mulus, mesin prima, STNK lengkap, BBM penuh" required />
+              </div>
+              <button type="submit" class="btn btn-secondary btn-block">Simpan Serah Terima (Status &rarr; Sedang Disewa)</button>
+            </form>
+          </div>
+
+          <!-- Return Form (Class: Pengembalian) -->
+          <div class="surface-card">
+            <span class="badge badge-tersedia" style="margin-bottom:8px;">TAHAP 2 &bull; CLASS: PENGEMBALIAN</span>
+            <h2 style="font-size:18px; margin-bottom:12px;">Pencatatan Pengembalian &amp; Update Status Mobil</h2>
+            <form id="return-form" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="ret-booking">Pilih Penyewaan Aktif (Sedang Disewa) *</label>
+                <select id="ret-booking" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ret-date">Tanggal Pengembalian *</label>
+                <input type="date" id="ret-date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ret-condition">Catatan Kondisi Kendaraan *</label>
+                <input type="text" id="ret-condition" class="form-control" value="Kembali tepat waktu, bodi baik, kabin bersih, BBM penuh" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ret-car-status">Perbarui Status Kendaraan Setelah Dikembalikan *</label>
+                <select id="ret-car-status" class="form-control">
+                  <option value="Tersedia">Tersedia (Siap Disewa Kembali)</option>
+                  <option value="Perawatan">Perawatan (Servis / Cuci Mendalam)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success btn-block">Simpan Pengembalian &amp; Perbarui Status Mobil</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Return History Log -->
+        <div class="surface-card">
+          <h3 style="font-size:17px; margin-bottom:12px;">Riwayat Pencatatan Pengembalian (Class: Pengembalian)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Kembali</th>
+                  <th>ID Booking</th>
+                  <th>Kendaraan</th>
+                  <th>Tanggal Pengembalian</th>
+                  <th>Kondisi Kendaraan</th>
+                  <th>Status Pengembalian</th>
+                </tr>
+              </thead>
+              <tbody id="staff-returns-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TRANSACTION REPORTS -->
+      <section id="stab-reports" style="display:none; flex-direction:column; gap:20px;">
+        <div class="surface-card" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+              <label class="form-label" for="rep-start">Periode Mulai</label>
+              <input type="date" id="rep-start" class="form-control" value="2026-01-01" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rep-end">Periode Selesai</label>
+              <input type="date" id="rep-end" class="form-control" value="2027-12-31" />
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-apply-report-filter">Terapkan Filter Periode</button>
+            <button type="button" class="btn btn-outline-muted" id="btn-reset-report-filter">Semua Periode</button>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Cetak Laporan</button>
+        </div>
+
+        <div class="kpi-grid-4" id="report-summary-kpis"></div>
+
+        <div class="surface-card">
+          <h2 style="font-size:18px; margin-bottom:12px;">Tabel Laporan Transaksi Penyewaan</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Booking</th>
+                  <th>Pelanggan</th>
+                  <th>Kendaraan</th>
+                  <th>Layanan</th>
+                  <th>Periode Sewa</th>
+                  <th>Total Transaksi</th>
+                  <th>Status Pembayaran</th>
+                  <th>Status Transaksi</th>
+                </tr>
+              </thead>
+              <tbody id="staff-reports-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Payment Proof Modal -->
+  <div class="modal-backdrop" id="proof-modal">
+    <div class="modal-card" style="max-width:560px; text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:19px;" id="proof-modal-title">Pratinjau Bukti Pembayaran</h3>
+        <button type="button" class="btn btn-outline-muted btn-sm" id="close-proof-modal">&times; Tutup</button>
+      </div>
+      <div id="proof-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/staff-dashboard.js"></script>
+</body>
+</html>

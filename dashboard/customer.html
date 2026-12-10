@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard — Rencang RentCAR</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-navbar" id="site-navbar"></header>
+
+  <main class="section-block" style="padding-top:32px;">
+    <div class="container" style="display:flex; flex-direction:column; gap:24px;">
+      <!-- Matches Figma Screen 09 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div>
+          <h1 style="font-size:28px;" id="cust-dash-heading">Dashboard Pelanggan</h1>
+          <p style="color:var(--color-text-secondary);">Pantau pemesanan aktif, status pembayaran, riwayat penyewaan, dan profil akun Anda.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="../catalog.html" class="btn btn-secondary">+ Sewa Armada Baru</a>
+          <button type="button" class="btn btn-danger-soft" id="btn-cust-logout">Logout Akun</button>
+        </div>
+      </div>
+
+      <div id="cust-dash-alert" style="display:none;"></div>
+
+      <!-- 4 Summary KPI Cards -->
+      <div class="kpi-grid-4" id="cust-kpi-grid"></div>
+
+      <!-- Active Booking + Customer Profile Split -->
+      <div class="detail-layout">
+        <div class="surface-card" id="cust-active-bookings"></div>
+        <div class="surface-card" id="cust-profile-card"></div>
+      </div>
+
+      <!-- Rental History Table -->
+      <div class="surface-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 style="font-size:19px;">Riwayat Penyewaan &amp; Daftar Transaksi</h2>
+          <span style="font-size:12.5px; color:var(--color-text-secondary);">Klik "Detail Transaksi" untuk melihat rincian lengkap &amp; bukti pembayaran</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Pemesanan</th>
+                <th>Kendaraan</th>
+                <th>Layanan</th>
+                <th>Periode Sewa</th>
+                <th>Total Biaya</th>
+                <th>Status Booking</th>
+                <th>Status Pembayaran</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cust-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Transaction Detail Modal -->
+  <div class="modal-backdrop" id="trx-detail-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:20px;" id="trx-modal-title">Detail Transaksi</h3>
+        <button type="button" class="btn btn-outline-muted btn-sm" id="close-trx-modal">&times; Tutup</button>
+      </div>
+      <div id="trx-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/customer-dashboard.js"></script>
+</body>
+</html>

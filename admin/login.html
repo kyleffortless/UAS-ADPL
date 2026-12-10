@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Login Staf &amp; Pengelola (/admin/login) — Rencang RentCAR</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="staff-portal-body">
+  <main class="auth-section">
+    <div class="auth-split">
+      <!-- Left Security Panel (Matches Figma Screen 05A) -->
+      <div style="color:#fff; display:flex; flex-direction:column; justify-content:center; gap:20px;">
+        <a href="../index.html" class="brand-lockup dark">
+          <img src="../assets/logo.svg" alt="Rencang RentCAR" width="40" height="40" />
+          <span>Rencang RentCAR</span>
+        </a>
+
+        <div>
+          <span class="hero-pill" style="background:var(--color-secondary-blue); color:#fff;">🔐 PORTAL INTERNAL STAF &amp; PENGELOLA &bull; ROUTE: /admin/login</span>
+          <h1 style="color:#fff; font-size:34px; margin-bottom:12px;">Sistem Pengelolaan Internal Rencang RentCAR</h1>
+          <p style="color:#CBD5E1; font-size:15px; line-height:1.7;">
+            Halaman autentikasi bersama khusus untuk <strong>Role Admin</strong> dan <strong>Role Petugas/Pemilik</strong>.
+            Setelah login berhasil, sistem memeriksa role akun dan mengarahkan secara otomatis ke dashboard sesuai hak akses.
+          </p>
+        </div>
+
+        <div style="background:var(--color-primary-navy); border:1px solid #2D568C; border-radius:14px; padding:16px 18px;">
+          <strong style="display:block; margin-bottom:4px;">Role 1: Admin (Pengelola Master Data)</strong>
+          <span style="color:#93C5FD; font-size:12.5px;">Mengelola 32 armada kendaraan, harga bulanan &amp; biaya sopir, ketersediaan unit, serta data pelanggan.</span>
+        </div>
+
+        <div style="background:var(--color-primary-navy); border:1px solid #2D568C; border-radius:14px; padding:16px 18px;">
+          <strong style="display:block; margin-bottom:4px;">Role 2: Petugas/Pemilik (Operasional &amp; Laporan)</strong>
+          <span style="color:#93C5FD; font-size:12.5px;">Memverifikasi pemesanan &amp; pembayaran, mencatat penyerahan &amp; pengembalian mobil, serta laporan transaksi.</span>
+        </div>
+      </div>
+
+      <!-- Right Staff Login Card (NO Public Registration!) -->
+      <div class="auth-card">
+        <div>
+          <h2 style="font-size:26px; margin-bottom:4px;">Autentikasi Staf &amp; Pengelola</h2>
+          <p style="color:var(--color-text-secondary); font-size:14px;">Masukkan kredensial resmi staf Rencang RentCAR Pekalongan.</p>
+        </div>
+
+        <div id="staff-login-alert" style="display:none;"></div>
+
+        <form id="staff-login-form" style="display:flex; flex-direction:column; gap:16px;" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="staff-identifier">Email atau Username Staf *</label>
+            <input type="text" id="staff-identifier" class="form-control" placeholder="admin@rencangrentcar.id" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="staff-password">Password Staf *</label>
+            <div class="pw-field">
+              <input type="password" id="staff-password" class="form-control" placeholder="Masukkan password staf" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="staff-password">👁 Tampilkan</button>
+            </div>
+          </div>
+
+          <div class="alert-banner alert-success" style="font-size:12px;">
+            &check; Validasi Autentikasi &amp; RBAC Aktif: Memeriksa kredensial serta atribut <code>User.role</code> sebelum mengarahkan dashboard.
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Login Staf &amp; Verifikasi Role &rarr;</button>
+        </form>
+
+        <div class="demo-box">
+          <strong style="display:block; margin-bottom:6px; color:var(--color-primary-navy);">Akun Demo Staf (Simulasi Prototype — Bukan Keamanan Produksi):</strong>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span><strong>Admin:</strong> <code>admin@rencangrentcar.id</code> / <code>Admin123!</code></span>
+              <button type="button" class="btn btn-soft btn-sm" id="fill-demo-admin">Isi Admin</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span><strong>Petugas/Pemilik:</strong> <code>petugas@rencangrentcar.id</code> / <code>Petugas123!</code></span>
+              <button type="button" class="btn btn-soft btn-sm" id="fill-demo-staff">Isi Petugas</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--color-bg-page); border:1px solid var(--color-border-default); border-radius:10px; padding:12px 14px; font-size:12px;">
+          <strong style="color:var(--color-primary-navy); display:block; margin-bottom:2px;">🔒 Tidak Tersedia Registrasi Publik</strong>
+          <span style="color:var(--color-text-secondary);">Halaman ini khusus internal. Pelanggan menyewa mobil wajib melalui <a href="../login.html" style="color:var(--color-secondary-blue); font-weight:600;">halaman /login pelanggan</a>.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

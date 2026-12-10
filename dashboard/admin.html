@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Rencang RentCAR Pekalongan</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <!-- Matches Figma Section 10 (Admin Dashboard) -->
+  <div class="staff-layout">
+    <aside class="staff-sidebar">
+      <div>
+        <a href="../index.html" class="brand-lockup dark" style="margin-bottom:6px;">
+          <img src="../assets/logo.svg" alt="Rencang RentCAR" width="36" height="36" />
+          <span>Rencang RentCAR</span>
+        </a>
+        <div style="font-size:11.5px; font-weight:600; color:#93C5FD;">Portal Admin &bull; RBAC Aktif</div>
+
+        <nav class="sidebar-menu" aria-label="Menu Admin">
+          <button type="button" class="sidebar-btn active" data-admin-tab="vehicles">
+            <span>Dashboard &amp; Kendaraan</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-admin-tab="customers">
+            <span>Kelola Data Pelanggan</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-admin-tab="pricing">
+            <span>Kelola Harga &amp; Sopir</span>
+          </button>
+          <a href="../catalog.html" class="sidebar-btn" style="color:#93C5FD;">
+            <span>Lihat Katalog Publik &nearr;</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-user-box">
+        <div style="font-weight:600; font-size:13px;" id="admin-user-name">Admin</div>
+        <div style="font-size:11px; color:#94A3B8; margin-bottom:10px;">Role: Admin Master Data</div>
+        <button type="button" class="btn btn-danger-soft btn-sm btn-block" id="btn-admin-logout">Keluar (Logout) &rarr;</button>
+      </div>
+    </aside>
+
+    <main style="display:flex; flex-direction:column; gap:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h1 style="font-size:24px;" id="admin-page-title">Admin Dashboard — Overview &amp; Pengelolaan Kendaraan</h1>
+          <p style="color:var(--color-text-secondary); font-size:13.5px;" id="admin-page-sub">
+            Kelola data 32 armada resmi, pelanggan terdaftar, harga sewa bulanan, dan biaya layanan sopir.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <span class="badge badge-mpv" id="admin-role-pill">Role Aktif: ADMIN</span>
+          <button type="button" class="btn btn-outline-muted btn-sm" id="btn-reset-demo" title="Kembalikan data awal prototype">↺ Reset Data Demo</button>
+        </div>
+      </div>
+
+      <div id="admin-rbac-alert" style="display:none;"></div>
+
+      <!-- 5 Overview KPIs (Matches Prompt Section 8) -->
+      <section class="kpi-grid-5" id="admin-kpi-grid"></section>
+
+      <!-- TAB 1: VEHICLE MANAGEMENT -->
+      <section id="tab-vehicles" style="display:flex; flex-direction:column; gap:20px;">
+        <!-- Add / Edit Vehicle Form Card -->
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:17px;" id="car-form-heading">Tambah Kendaraan Baru (Class: Mobil)</h2>
+            <button type="button" class="btn btn-outline-muted btn-sm" id="btn-cancel-edit-car" style="display:none;">Batal Edit</button>
+          </div>
+
+          <form id="admin-car-form" style="display:flex; flex-direction:column; gap:14px;">
+            <input type="hidden" id="car-edit-id" value="" />
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="car-brand">Merek Kendaraan *</label>
+                <input type="text" id="car-brand" class="form-control" placeholder="Contoh: Toyota" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="car-model">Nama Model *</label>
+                <input type="text" id="car-model" class="form-control" placeholder="Contoh: Grand New Avanza" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="car-category">Kategori (jenis) *</label>
+                <select id="car-category" class="form-control">
+                  <option value="MPV">MPV</option>
+                  <option value="City">City</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Mewah">Mewah</option>
+                  <option value="EV">EV</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="car-seats">Kapasitas Kursi *</label>
+                <select id="car-seats" class="form-control">
+                  <option value="4">4 Kursi</option>
+                  <option value="5">5 Kursi</option>
+                  <option value="6">6 Kursi</option>
+                  <option value="7" selected>7 Kursi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="car-fuel">Bahan Bakar *</label>
+                <select id="car-fuel" class="form-control">
+                  <option value="Bensin">Bensin</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Electric">Electric</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="car-status">Status Ketersediaan *</label>
+                <select id="car-status" class="form-control">
+                  <option value="Tersedia">Tersedia</option>
+                  <option value="Disewa">Disewa</option>
+                  <option value="Perawatan">Perawatan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="car-price-mt">Harga MT Bulanan (Kosongkan jika tidak ada)</label>
+                <input type="number" id="car-price-mt" class="form-control" placeholder="Misal: 6500000" min="0" step="500000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="car-price-at">Harga AT Bulanan (Rp) *</label>
+                <input type="number" id="car-price-at" class="form-control" placeholder="Misal: 7000000" min="0" step="500000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="car-photo">Path Foto Kendaraan</label>
+                <input type="text" id="car-photo" class="form-control" value="assets/vehicles/car_01.jpg" />
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-secondary" id="btn-save-car">+ Simpan Data Kendaraan</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Fleet Table Card -->
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:12px;">
+            <h2 style="font-size:17px;" id="admin-fleet-count-heading">Daftar Master Kendaraan</h2>
+            <input type="search" id="admin-car-search" class="form-control" style="max-width:300px;" placeholder="🔍 Filter nama/merek mobil..." />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Foto</th>
+                  <th>Nama Kendaraan</th>
+                  <th>Kategori</th>
+                  <th>Spesifikasi</th>
+                  <th>Harga Sewa Bulanan</th>
+                  <th>Status</th>
+                  <th>Aksi Admin</th>
+                </tr>
+              </thead>
+              <tbody id="admin-fleet-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUSTOMER MANAGEMENT -->
+      <section id="tab-customers" style="display:none; flex-direction:column; gap:20px;">
+        <div class="detail-layout">
+          <div class="surface-card">
+            <h2 style="font-size:18px; margin-bottom:14px;">Daftar Pelanggan Terdaftar (Class: User)</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID User</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Email</th>
+                    <th>Telepon</th>
+                    <th>Total Sewa</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-customers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="surface-card" id="admin-customer-detail-panel">
+            <h2 style="font-size:18px; margin-bottom:8px;">Detail &amp; Kelola Data Pelanggan</h2>
+            <p style="color:var(--color-text-secondary); font-size:13px;">Pilih salah satu pelanggan di tabel untuk melihat atau memperbarui datanya.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRICING MANAGEMENT -->
+      <section id="tab-pricing" style="display:none; flex-direction:column; gap:20px;">
+        <div class="total-navy-box" style="padding:24px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+          <div>
+            <h2 style="color:#fff; font-size:20px; margin-bottom:4px;">Pengaturan Biaya Layanan Dengan Sopir</h2>
+            <p style="color:#CBD5E1; font-size:13px;">
+              Asumsi aturan bisnis prototype (default Rp3.000.000/bulan). Berlaku seragam di Katalog, Detail, dan Booking.
+            </p>
+          </div>
+          <form id="driver-fee-form" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input type="number" id="input-driver-fee" class="form-control" style="width:210px; background:#fff; font-weight:700;" min="0" step="250000" required />
+            <button type="submit" class="btn btn-success">Simpan Biaya Sopir</button>
+          </form>
+        </div>
+
+        <div class="surface-card">
+          <h2 style="font-size:18px; margin-bottom:12px;">Pengelolaan Harga Sewa Dasar Bulanan Armada</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kendaraan</th>
+                  <th>Kategori</th>
+                  <th>Harga MT Bulanan</th>
+                  <th>Harga AT Bulanan</th>
+                  <th>Simulasi AT + Sopir</th>
+                  <th>Aksi Simpan</th>
+                </tr>
+              </thead>
+              <tbody id="admin-pricing-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Pembayaran — Rencang RentCAR</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-navbar" id="site-navbar"></header>
+
+  <main class="section-block" style="padding-top:32px;">
+    <div class="container">
+      <!-- Matches Figma Screen 08B -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+        <div>
+          <h1 style="font-size:28px;">Konfirmasi Pembayaran &amp; Unggah Bukti Transfer</h1>
+          <p style="color:var(--color-text-secondary);">Simulasi pembayaran prototype: unggah foto/gambar bukti transfer untuk diverifikasi Petugas/Pemilik.</p>
+        </div>
+        <span class="badge badge-menunggu" id="pay-status-badge" style="font-size:13px; padding:6px 14px;">Status Pembayaran: Menunggu</span>
+      </div>
+
+      <div id="payment-content" class="detail-layout"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/payment.js"></script>
+</body>
+</html>

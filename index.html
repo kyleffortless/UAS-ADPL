@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rencang RentCAR — Sewa Mobil Bulanan Pekalongan</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-navbar" id="site-navbar"></header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-pill">📍 Layanan Rental Mobil Resmi &bull; Pekalongan &amp; Sekitarnya</span>
+            <h1 class="hero-title">Sewa Mobil Bulanan Mudah, Nyaman &amp; Terpercaya di Pekalongan</h1>
+            <p class="hero-desc">
+              Tersedia 32 pilihan armada terawat mulai City Car, MPV keluarga, SUV tangguh, Mewah, hingga Mobil Listrik (EV).
+              Pilih layanan <strong>Lepas Kunci</strong> atau <strong>Dengan Sopir</strong> profesional (<span id="hero-driver-fee">+Rp3.000.000/bulan</span>).
+            </p>
+            <div class="hero-ctas">
+              <a href="./catalog.html" class="btn btn-secondary btn-lg">Cari Mobil Sekarang &rarr;</a>
+              <a href="./register.html" class="btn btn-hero-outline btn-lg" id="hero-register-cta">Buat Akun Pelanggan</a>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <img src="./assets/vehicles/car_02.jpg" alt="Toyota All New Veloz" />
+            <div class="hero-visual-meta">
+              <strong class="font-heading" style="font-size:15px;">Toyota All New Veloz &bull; MPV 7 Kursi (AT)</strong>
+              <strong style="color:var(--color-secondary-blue); font-size:15px;">Rp8.000.000 / bulan</strong>
+            </div>
+            <p style="color:var(--color-success-green); font-size:12px; font-weight:600;">
+              &check; Perawatan Berkala Resmi &nbsp;&bull;&nbsp; &check; Bebas Pilih Lepas Kunci / +Sopir
+            </p>
+          </div>
+        </div>
+
+        <form class="hero-search-card" id="hero-search-form">
+          <div class="form-group">
+            <label class="form-label" for="qs-keyword">Cari Nama / Merek Mobil</label>
+            <input type="text" id="qs-keyword" class="form-control" placeholder="Misal: Avanza, Honda, BYD..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qs-category">Kategori Armada</label>
+            <select id="qs-category" class="form-control">
+              <option value="Semua">Semua Tipe (32 Armada)</option>
+              <option value="MPV">MPV</option>
+              <option value="City">City</option>
+              <option value="SUV">SUV</option>
+              <option value="Mewah">Mewah</option>
+              <option value="EV">EV</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qs-transmission">Transmisi</label>
+            <select id="qs-transmission" class="form-control">
+              <option value="Semua">Semua Transmisi</option>
+              <option value="AT">Automatic (AT)</option>
+              <option value="MT">Manual (MT)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qs-seats">Kapasitas Kursi</label>
+            <select id="qs-seats" class="form-control">
+              <option value="Semua">Semua Kursi</option>
+              <option value="4">4 Kursi</option>
+              <option value="5">5 Kursi</option>
+              <option value="6">6 Kursi</option>
+              <option value="7">7 Kursi</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-lg">Cari Mobil</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Rekomendasi Armada Pilihan di Pekalongan</h2>
+            <p class="section-sub">Harga transparan bulanan. Durasi sewa minimal 1 bulan penuh.</p>
+          </div>
+          <a href="./catalog.html" class="btn btn-outline">Lihat Seluruh 32 Armada &rarr;</a>
+        </div>
+        <div class="fleet-grid-3" id="recommended-fleet-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-block bg-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Keunggulan Layanan Rencang RentCAR</h2>
+            <p class="section-sub">Dirancang untuk mobilitas pribadi, keluarga, maupun operasional instansi di Kota &amp; Kabupaten Pekalongan.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="badge badge-mpv">Keunggulan 01</span>
+            <h3>32 Armada Lengkap &amp; Terawat</h3>
+            <p>Pilihan lengkap dari 8 pabrikan resmi: Toyota, Honda, Daihatsu, Mitsubishi, Suzuki, Hyundai, Wuling, dan BYD.</p>
+          </div>
+          <div class="feature-card">
+            <span class="badge badge-mpv">Keunggulan 02</span>
+            <h3>Lepas Kunci atau Dengan Sopir</h3>
+            <p>Fleksibel sesuai kebutuhan Anda. Tarif tambahan sopir transparan untuk seluruh kategori kendaraan.</p>
+          </div>
+          <div class="feature-card">
+            <span class="badge badge-mpv">Keunggulan 03</span>
+            <h3>Cek Jadwal Anti-Bentrok</h3>
+            <p>Sistem memvalidasi ketersediaan periode penyewaan otomatis agar bebas risiko pemesanan ganda.</p>
+          </div>
+          <div class="feature-card">
+            <span class="badge badge-mpv">Keunggulan 04</span>
+            <h3>Transparan &amp; Mudah Dipantau</h3>
+            <p>Unggah bukti pembayaran langsung dari website dan pantau status verifikasi secara real-time di dashboard.</p>
+          </div>
+        </div>
+
+        <div class="steps-banner">
+          <h3 style="font-size:22px;">4 Langkah Mudah Menyewa Mobil di Rencang RentCAR</h3>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">Langkah 1</div>
+              <h4>Registrasi &amp; Login</h4>
+              <p>Buat akun pelanggan melalui halaman Registrasi lalu masuk ke akun Anda.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">Langkah 2</div>
+              <h4>Pilih Armada &amp; Periode</h4>
+              <p>Telusuri 32 armada, pilih transmisi, tanggal mulai–selesai (min. 1 bulan) &amp; jenis layanan.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">Langkah 3</div>
+              <h4>Konfirmasi &amp; Unggah Bukti</h4>
+              <p>Sistem menghitung total biaya otomatis. Transfer &amp; unggah bukti pembayaran Anda.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">Langkah 4</div>
+              <h4>Verifikasi &amp; Serah Terima</h4>
+              <p>Petugas memverifikasi pesanan serta pembayaran, lalu mobil siap diserahkan di Pekalongan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="tentang-kami">
+      <div class="container">
+        <div class="surface-card detail-layout" style="align-items:center;">
+          <div>
+            <span class="badge badge-tersedia" style="margin-bottom:10px;">Tentang Rencang RentCAR Pekalongan</span>
+            <h2 style="font-size:26px; margin-bottom:12px;">Mitra Penyewaan Mobil Bulanan Terintegrasi di Kota Batik Pekalongan</h2>
+            <p style="color:var(--color-text-secondary); margin-bottom:14px; line-height:1.7;">
+              <strong>Rencang RentCAR</strong> hadir untuk menjawab kebutuhan transportasi jangka bulanan yang rapi, transparan, dan terorganisasi di wilayah Pekalongan.
+              Seluruh proses mulai dari pemilihan katalog 32 armada, pengecekan jadwal ketersediaan, pengajuan layanan Lepas Kunci maupun Dengan Sopir, hingga pencatatan serah terima dan pengembalian dikelola dalam satu sistem informasi terpadu.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:13px; font-weight:600; color:var(--color-primary-navy);">
+              <span>📍 Jl. Kusuma Bangsa No. 45, Kota Pekalongan</span>
+              <span>📞 (0285) 421-889</span>
+              <span>🕒 Senin – Minggu: 08.00 – 20.00 WIB</span>
+            </div>
+          </div>
+          <div style="background:var(--color-bg-page); border:1px solid var(--color-border-default); border-radius:16px; padding:22px;">
+            <h3 style="font-size:16px; margin-bottom:10px;">Ketentuan Utama Penyewaan</h3>
+            <ul style="padding-left:18px; color:var(--color-text-secondary); display:flex; flex-direction:column; gap:8px; font-size:13px;">
+              <li>Seluruh harga katalog merupakan <strong>tarif sewa bulanan</strong> (tidak menyediakan sewa harian).</li>
+              <li>Durasi penyewaan minimal adalah <strong>1 bulan penuh</strong>.</li>
+              <li>Tersedia layanan <strong>Lepas Kunci</strong> dan <strong>Dengan Sopir</strong>.</li>
+              <li>Pelanggan dapat memantau status verifikasi pemesanan dan pembayaran langsung melalui Dashboard Pelanggan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>

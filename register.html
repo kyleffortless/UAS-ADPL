@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Pelanggan — Rencang RentCAR</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-navbar" id="site-navbar"></header>
+
+  <main class="auth-section">
+    <!-- Matches Figma Screen 04B -->
+    <div class="auth-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <a href="./index.html" style="color:var(--color-secondary-blue); font-weight:600; font-size:13px;">&larr; Kembali ke Halaman Utama</a>
+        <span class="badge badge-tersedia">REGISTRASI PUBLIK PELANGGAN &bull; FR-01</span>
+      </div>
+
+      <div>
+        <h1 style="font-size:28px; margin-bottom:6px;">Buat Akun Pelanggan Baru</h1>
+        <p style="color:var(--color-text-secondary); font-size:14px;">
+          Lengkapi data diri sesuai KTP/SIM untuk kemudahan proses verifikasi penyewaan mobil di Rencang RentCAR Pekalongan.
+        </p>
+      </div>
+
+      <div id="register-alert" style="display:none;"></div>
+
+      <form id="customer-register-form" style="display:flex; flex-direction:column; gap:16px;" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-nama">Nama Lengkap *</label>
+            <input type="text" id="reg-nama" class="form-control" placeholder="Contoh: Maulana Yusuf" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Aktif *</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="nama@email.id" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-telepon">Nomor Telepon / WhatsApp *</label>
+            <input type="tel" id="reg-telepon" class="form-control" placeholder="0812-xxxx-xxxx" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-alamat">Alamat Lengkap (Domisili) *</label>
+            <input type="text" id="reg-alamat" class="form-control" placeholder="Jl. Hayam Wuruk No. 18, Pekalongan" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password * (Min. 6 karakter)</label>
+            <div class="pw-field">
+              <input type="password" id="reg-password" class="form-control" placeholder="Buat password" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="reg-password">👁 Lihat</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Konfirmasi Password *</label>
+            <div class="pw-field">
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Ulangi password" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="reg-confirm">👁 Lihat</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Daftar Akun Pelanggan</button>
+      </form>
+
+      <p style="text-align:center; color:var(--color-text-secondary); font-size:14px;">
+        Sudah memiliki akun pelanggan?
+        <a href="./login.html" style="color:var(--color-secondary-blue); font-weight:700;">Login di sini (/login) &rarr;</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>

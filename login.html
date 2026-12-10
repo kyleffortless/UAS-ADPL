@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Pelanggan (/login) — Rencang RentCAR</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-navbar" id="site-navbar"></header>
+
+  <main class="auth-section">
+    <div class="auth-split">
+      <!-- Left Info Panel (Matches Figma Screen 04A) -->
+      <div class="auth-info-panel">
+        <div>
+          <div class="brand-lockup dark" style="margin-bottom:16px;">
+            <img src="./assets/logo.svg" alt="Rencang RentCAR" width="38" height="38" />
+            <span>Rencang RentCAR</span>
+          </div>
+          <span class="hero-pill" style="background:var(--color-secondary-blue); color:#fff;">PORTAL KHUSUS PELANGGAN &bull; ROUTE: /login</span>
+          <h1 style="margin-bottom:12px;">Selamat Datang Kembali di Rencang RentCAR</h1>
+          <p style="color:#DCE7F5; font-size:14px; line-height:1.7;">
+            Masuk ke akun pelanggan Anda untuk memilih 32 armada bulanan, mengajukan pemesanan Lepas Kunci atau Dengan Sopir, mengunggah bukti pembayaran, serta memantau status penyewaan.
+          </p>
+        </div>
+
+        <img src="./assets/vehicles/car_26.jpg" alt="Hyundai Stargazer" style="width:100%; height:200px; object-fit:cover; border-radius:14px;" />
+
+        <p style="font-size:12px; color:#93C5FD;">
+          🔒 Hak Akses Pelanggan terisolasi penuh: Akun pelanggan tidak dapat mengakses halaman dashboard Admin maupun Petugas/Pemilik.
+        </p>
+      </div>
+
+      <!-- Right Customer Login Form -->
+      <div class="auth-card">
+        <a href="./index.html" style="color:var(--color-secondary-blue); font-weight:600; font-size:13px;">&larr; Kembali ke Halaman Utama</a>
+        <div>
+          <h2 style="font-size:26px; margin-bottom:4px;">Login Pelanggan</h2>
+          <p style="color:var(--color-text-secondary); font-size:14px;">Silakan masuk menggunakan email atau username pelanggan Anda.</p>
+        </div>
+
+        <div id="login-alert" style="display:none;"></div>
+
+        <form id="customer-login-form" style="display:flex; flex-direction:column; gap:16px;" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="cust-identifier">Email atau Username *</label>
+            <input type="text" id="cust-identifier" class="form-control" placeholder="maulana.yusuf@pelanggan.id" required />
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <label for="cust-password">Password *</label>
+              <button type="button" id="forgot-pw-btn" style="background:none; border:none; color:var(--color-secondary-blue); font-weight:600; cursor:pointer; font-size:12.5px;">Lupa Password?</button>
+            </div>
+            <div class="pw-field">
+              <input type="password" id="cust-password" class="form-control" placeholder="Masukkan password Anda" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="cust-password">👁 Tampilkan</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Login ke Akun Pelanggan</button>
+        </form>
+
+        <div class="demo-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong>Akun Demo Pelanggan (Prototype):</strong><br/>
+              Email: <code>maulana.yusuf@pelanggan.id</code> &bull; Password: <code>Pelanggan123!</code>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="fill-demo-customer">Isi Otomatis</button>
+          </div>
+        </div>
+
+        <p style="text-align:center; color:var(--color-text-secondary); font-size:14px;">
+          Belum memiliki akun pelanggan?
+          <a href="./register.html" style="color:var(--color-secondary-blue); font-weight:700;">Registrasi Akun Sekarang &rarr;</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Modal (Simulation) -->
+  <div class="modal-backdrop" id="forgot-modal">
+    <div class="modal-card" style="max-width:460px;">
+      <h3 style="font-size:20px; margin-bottom:8px;">Pemulihan Password Pelanggan</h3>
+      <p style="color:var(--color-text-secondary); font-size:13.5px; margin-bottom:16px;">
+        Masukkan email terdaftar Anda. Pada prototype ini, sistem menyimulasikan pengiriman instruksi reset password.
+      </p>
+      <form id="forgot-form" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Email Pelanggan</label>
+          <input type="email" id="forgot-email" class="form-control" placeholder="nama@email.id" required />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline-muted" id="close-forgot-modal">Batal</button>
+          <button type="submit" class="btn btn-secondary">Kirim Tautan Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>
